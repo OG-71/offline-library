@@ -15,9 +15,24 @@ public class Main {
         FolderDao fd = new FolderDao();
         String fID = UUID.randomUUID().toString();
 
-        fd.add(new Folder(fID, "Information Systems", null, null));
+        Folder pf = new Folder(fID, "Information Systems", null, null);
+        fd.add(pf);
+
+        Folder cf = new Folder(UUID.randomUUID().toString(), "Topic 1", null, pf.getID());
+        fd.add(cf);
+
+        pf.setName("Management Infomation Systems");
+        fd.update(pf);
 
         for(Folder folder : fd.findAll()){
+            System.out.println("===============Before Delete================");
+            System.out.println(folder.getID() + " " + folder.getName() + " " + folder.getNoteID() + " " + folder.getParentID());
+        }
+
+        fd.delete(pf);
+
+        for(Folder folder : fd.findAll()){
+            System.out.println("===============After Delete================");
             System.out.println(folder.getID() + " " + folder.getName() + " " + folder.getNoteID() + " " + folder.getParentID());
         }
     }
