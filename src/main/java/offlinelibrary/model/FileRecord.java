@@ -24,7 +24,7 @@ public class FileRecord {
     public String getTitle() { return this.title; }
     public String getNoteID() { return this.noteID; }
     public String getFolderID() { return this.folderID; }
-    public String getId() { return id; }
+    public String getID() { return id; }
     public String getCopyPath() { return this.copyPath; }
     public String getHash() { return this.hash; }
 
